@@ -11,6 +11,7 @@ import { ElPeruanoView } from '@/components/el-peruano-view'
 import { SearchResults } from '@/components/search-results'
 import { ProfileView } from '@/components/profile-view'
 import { AlertsView } from '@/components/alerts-view'
+import { RRSSView } from '@/components/rrss-view'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Card, CardContent } from '@/components/ui/card'
 import { proyectos, sectores, availableMonths, congresistas } from '@/lib/data'
@@ -34,7 +35,7 @@ export default function Home() {
       prev.includes(id) ? prev.filter(c => c !== id) : [...prev, id]
     )
   }
-  const [mainView, setMainView] = useState<'home' | 'sectores' | 'congresistas' | 'proyectos' | 'elperuano' | 'favoritos' | 'perfil' | 'alertas'>('home')
+  const [mainView, setMainView] = useState<'home' | 'sectores' | 'congresistas' | 'proyectos' | 'elperuano' | 'favoritos' | 'perfil' | 'alertas' | 'rrss'>('home')
   const [initialSectorId, setInitialSectorId] = useState<string | undefined>(undefined)
   const [sectorViewState, setSectorViewState] = useState<'grid' | 'sector' | 'detail'>('grid')
   const [selectedProyecto, setSelectedProyecto] = useState<ProyectoLey | null>(null)
@@ -172,6 +173,10 @@ export default function Home() {
           <AlertsView onBack={() => setMainView('home')} />
         )}
 
+        {!searchQuery.trim() && mainView === 'rrss' && (
+          <RRSSView onBack={() => setMainView('home')} />
+        )}
+
         {!searchQuery.trim() && mainView === 'home' && (
           <>
             {/* Banner Space - only show when viewing grid */}
@@ -185,7 +190,7 @@ export default function Home() {
             {sectorViewState === 'grid' && (
               <div className="mb-8 space-y-3">
                 <h2 className="text-2xl font-bold text-foreground">Vista general</h2>
-                <div className="grid gap-4 sm:grid-cols-3">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <Card
                     className="cursor-pointer hover:opacity-90 transition-opacity bg-black border-black"
                     onClick={() => setMainView('proyectos')}
@@ -210,6 +215,15 @@ export default function Home() {
                   >
                     <CardContent className="flex items-center justify-center p-6 text-center">
                       <h3 className="text-xl font-bold text-white">El Peruano</h3>
+                    </CardContent>
+                  </Card>
+
+                  <Card 
+                    className="cursor-pointer hover:opacity-90 transition-opacity bg-black border-black"
+                    onClick={() => setMainView('rrss')}
+                  >
+                    <CardContent className="flex items-center justify-center p-6 text-center">
+                      <h3 className="text-xl font-bold text-white">Legisladores en RRSS</h3>
                     </CardContent>
                   </Card>
                 </div>

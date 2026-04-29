@@ -232,15 +232,15 @@ export function CongressList({ onBack, favoriteCongresistas = [], onToggleFavori
                         <TableHead className="w-[200px]">Comisiones actuales</TableHead>
                         <SortableHead column="proyectosCount" sort={sort} onSort={toggleSort} className="w-[100px] text-center">PL presentados</SortableHead>
                         <SortableHead column="leyesAprobadas" sort={sort} onSort={toggleSort} className="w-[100px] text-center">N° leyes aprobadas</SortableHead>
+                        <TableHead className="w-[200px]">Top 3 sectores</TableHead>
                       </>
                     )}
-                    <TableHead className="w-[200px]">Top 3 sectores</TableHead>
                   </TableRow>
                 </TableHeader>
               <TableBody>
                 {sortedCongresistas.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={legisladorTab === 'diputado' ? 9 : 6} className="h-24 text-center text-muted-foreground">
+                    <TableCell colSpan={legisladorTab === 'diputado' ? 9 : 5} className="h-24 text-center text-muted-foreground">
                       No se encontraron congresistas
                     </TableCell>
                   </TableRow>
@@ -306,20 +306,20 @@ export function CongressList({ onBack, favoriteCongresistas = [], onToggleFavori
                               {congresista.leyesAprobadas ?? 0}
                             </button>
                           </TableCell>
+                          <TableCell>
+                            <div className="flex flex-wrap gap-1">
+                              {congresista.topComisiones?.slice(0, 3).map((comision) => {
+                                const sectorName = sectores.find(s => s.id === comision.sectorId)?.name
+                                return (
+                                  <Badge key={comision.sectorId} variant="secondary" className="text-[9px]">
+                                    {sectorName}
+                                  </Badge>
+                                )
+                              }) || <span className="text-xs text-muted-foreground">—</span>}
+                            </div>
+                          </TableCell>
                         </>
                       )}
-                      <TableCell>
-                        <div className="flex flex-wrap gap-1">
-                          {congresista.topComisiones?.slice(0, 3).map((comision) => {
-                            const sectorName = sectores.find(s => s.id === comision.sectorId)?.name
-                            return (
-                              <Badge key={comision.sectorId} variant="secondary" className="text-[9px]">
-                                {sectorName}
-                              </Badge>
-                            )
-                          }) || <span className="text-xs text-muted-foreground">—</span>}
-                        </div>
-                      </TableCell>
                     </TableRow>
                   ))
                 )}

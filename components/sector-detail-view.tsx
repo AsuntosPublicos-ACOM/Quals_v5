@@ -23,7 +23,6 @@ import {
 } from '@/components/ui/table'
 import { SortableHead } from '@/components/ui/sortable-head'
 import { useSortableTable } from '@/hooks/use-sortable-table'
-import { NetworkGraph } from '@/components/network-graph'
 import {
   Popover,
   PopoverContent,
@@ -74,7 +73,7 @@ export function SectorDetailView({
   onBack,
   onViewProject 
 }: SectorDetailViewProps) {
-  const [activeSubTab, setActiveSubTab] = useState<'produccion' | 'congresistas' | 'redes'>('produccion')
+  const [activeSubTab, setActiveSubTab] = useState<'produccion' | 'congresistas'>('produccion')
   const [selectedCongresista, setSelectedCongresista] = useState<Congresista | null>(null)
   const [projectTab, setProjectTab] = useState<ProjectTab>('todos')
   
@@ -243,10 +242,9 @@ export function SectorDetailView({
 
       {/* Sub-tabs */}
       <Tabs value={activeSubTab} onValueChange={(v) => setActiveSubTab(v as typeof activeSubTab)}>
-        <TabsList className="grid w-full max-w-md grid-cols-3">
+        <TabsList className="grid w-full max-w-md grid-cols-2">
           <TabsTrigger value="produccion">Producción</TabsTrigger>
           <TabsTrigger value="congresistas">Congresistas</TabsTrigger>
-          <TabsTrigger value="redes">Análisis de Redes</TabsTrigger>
         </TabsList>
 
         {/* Producción Tab */}
@@ -703,11 +701,6 @@ export function SectorDetailView({
               </div>
             </CardContent>
           </Card>
-        </TabsContent>
-
-        {/* Redes Tab */}
-        <TabsContent value="redes" className="mt-6">
-          <NetworkGraph sectorId={sector.id} />
         </TabsContent>
       </Tabs>
     </div>

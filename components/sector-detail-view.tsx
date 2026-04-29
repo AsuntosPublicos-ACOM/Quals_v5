@@ -65,7 +65,7 @@ interface SectorDetailViewProps {
   onViewProject: (proyecto: ProyectoLey) => void
 }
 
-type ProjectTab = 'todos' | 'proyectos' | 'dictamenes' | 'agenda' | 'leyes'
+type ProjectTab = 'todos' | 'proyectos' | 'dictamenes' | 'agenda' | 'senado' | 'leyes'
 
 export function SectorDetailView({ 
   sector, 
@@ -103,12 +103,16 @@ export function SectorDetailView({
       const agendaCount = sectorProjects.filter(p =>
         p.enAgenda && p.ultimaActualizacion.startsWith(`${year}-${month}`)
       ).length
+      const senadoCount = sectorProjects.filter(p =>
+        p.enSenado && p.ultimaActualizacion.startsWith(`${year}-${month}`)
+      ).length
       return {
         month: getMonthLabel(data.month).split(' ')[0],
         proyectos: data.projectCount,
         dictamenes: data.dictamenCount,
-        leyes: data.leyCount,
         agenda: agendaCount,
+        senado: senadoCount,
+        leyes: data.leyCount,
       }
     })
   }, [sector.monthlyData, sectorProjects])
@@ -127,6 +131,9 @@ export function SectorDetailView({
         break
       case 'agenda':
         filtered = filtered.filter(p => p.enAgenda)
+        break
+      case 'senado':
+        filtered = filtered.filter(p => p.enSenado)
         break
       case 'leyes':
         filtered = filtered.filter(p => p.tipoMedida === 'ley_aprobada')
@@ -300,21 +307,30 @@ export function SectorDetailView({
                       />
                       <Line
                         type="monotone"
-                        dataKey="leyes"
-                        name="Leyes Aprobadas"
-                        stroke="#e8590c"
-                        strokeWidth={2.5}
-                        dot={{ fill: '#e8590c', r: 4 }}
-                        activeDot={{ r: 6 }}
-                      />
-                      <Line
-                        type="monotone"
                         dataKey="agenda"
                         name="En Agenda"
                         stroke="#9c36b5"
                         strokeWidth={2.5}
                         strokeDasharray="5 3"
                         dot={{ fill: '#9c36b5', r: 4 }}
+                        activeDot={{ r: 6 }}
+                      />
+                      <Line
+                        type="monotone"
+                        dataKey="senado"
+                        name="En Senado"
+                        stroke="#f59f00"
+                        strokeWidth={2.5}
+                        dot={{ fill: '#f59f00', r: 4 }}
+                        activeDot={{ r: 6 }}
+                      />
+                      <Line
+                        type="monotone"
+                        dataKey="leyes"
+                        name="Leyes Aprobadas"
+                        stroke="#e8590c"
+                        strokeWidth={2.5}
+                        dot={{ fill: '#e8590c', r: 4 }}
                         activeDot={{ r: 6 }}
                       />
                     </LineChart>
@@ -488,6 +504,9 @@ export function SectorDetailView({
                   </TabsTrigger>
                   <TabsTrigger value="agenda" className="text-xs px-3">
                     En Agenda ({sectorProjects.filter(p => p.enAgenda).length})
+                  </TabsTrigger>
+                  <TabsTrigger value="senado" className="text-xs px-3">
+                    En Senado ({sectorProjects.filter(p => p.enSenado).length})
                   </TabsTrigger>
                   <TabsTrigger value="leyes" className="text-xs px-3">
                     Leyes Aprobadas ({sectorProjects.filter(p => p.tipoMedida === 'ley_aprobada').length})

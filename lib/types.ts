@@ -1,5 +1,5 @@
 export type NivelActividad = 'critico' | 'alto' | 'moderado' | 'bajo'
-export type TipoMedida = 'proyecto_ley' | 'dictamen' | 'ley_aprobada'
+export type TipoMedida = 'proyecto_ley' | 'dictamen' | 'en_senado' | 'ley_aprobada'
 export type TipoProyecto = 'regulatorio' | 'no_regulatorio'
 export type TipoLegislador = 'diputado' | 'senador'
 
@@ -76,6 +76,7 @@ export interface ProyectoLey {
   tipoProyecto: TipoProyecto
   probabilidadAprobacion: number // 0-100
   enAgenda: boolean
+  enSenado: boolean // Si el proyecto está en Senado
   nivel: 1 | 2 | 3 | 4 | 5 // Nivel de avance del proyecto (1 = inicial, 5 = final)
 }
 

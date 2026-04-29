@@ -695,6 +695,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'regulatorio',
     probabilidadAprobacion: 65,
     enAgenda: false,
+    enSenado: false,
     nivel: 2,
   },
   {
@@ -716,6 +717,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'no_regulatorio',
     probabilidadAprobacion: 78,
     enAgenda: true,
+    enSenado: true,
     nivel: 4,
   },
   {
@@ -737,6 +739,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'regulatorio',
     probabilidadAprobacion: 55,
     enAgenda: false,
+    enSenado: false,
     nivel: 1,
   },
   {
@@ -758,6 +761,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'regulatorio',
     probabilidadAprobacion: 82,
     enAgenda: true,
+    enSenado: true,
     nivel: 3,
   },
   {
@@ -779,6 +783,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'regulatorio',
     probabilidadAprobacion: 45,
     enAgenda: false,
+    enSenado: false,
     nivel: 2,
   },
   {
@@ -799,6 +804,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'no_regulatorio',
     probabilidadAprobacion: 35,
     enAgenda: false,
+    enSenado: false,
     nivel: 1,
   },
   {
@@ -820,6 +826,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'regulatorio',
     probabilidadAprobacion: 50,
     enAgenda: false,
+    enSenado: false,
     nivel: 2,
   },
   {
@@ -841,6 +848,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'no_regulatorio',
     probabilidadAprobacion: 100,
     enAgenda: false,
+    enSenado: false,
     nivel: 5,
   },
   {
@@ -862,6 +870,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'regulatorio',
     probabilidadAprobacion: 72,
     enAgenda: true,
+    enSenado: true,
     nivel: 3,
   },
   {
@@ -883,6 +892,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'regulatorio',
     probabilidadAprobacion: 60,
     enAgenda: false,
+    enSenado: false,
     nivel: 1,
   },
   {
@@ -904,6 +914,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'regulatorio',
     probabilidadAprobacion: 68,
     enAgenda: true,
+    enSenado: true,
     nivel: 2,
   },
   {
@@ -925,6 +936,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'regulatorio',
     probabilidadAprobacion: 75,
     enAgenda: true,
+    enSenado: true,
     nivel: 4,
   },
   {
@@ -946,6 +958,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'no_regulatorio',
     probabilidadAprobacion: 100,
     enAgenda: false,
+    enSenado: false,
     nivel: 5,
   },
   {
@@ -967,6 +980,7 @@ export const proyectos: ProyectoLey[] = [
     tipoProyecto: 'regulatorio',
     probabilidadAprobacion: 70,
     enAgenda: false,
+    enSenado: false,
     nivel: 3,
   },
   {

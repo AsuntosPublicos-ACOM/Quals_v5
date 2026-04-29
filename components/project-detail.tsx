@@ -58,9 +58,11 @@ export function ProjectDetail({ proyecto, isFavorite, onToggleFavorite, onBack }
   }
 
   const timeline = [
-    { date: proyecto.fechaPresentacion, event: 'Proyecto presentado', status: 'completed' },
-    { date: proyecto.ultimaActualizacion, event: 'Derivado a comision', status: 'completed' },
-    { date: proyecto.ultimaActualizacion, event: proyecto.estado, status: 'current' },
+    { date: proyecto.fechaPresentacion, event: 'Proyecto de Ley presentado', status: 'completed' },
+    { date: proyecto.ultimaActualizacion, event: 'Dictamen emitido', status: proyecto.tipoMedida === 'dictamen' || proyecto.tipoMedida === 'en_senado' || proyecto.tipoMedida === 'ley_aprobada' ? 'completed' : 'pending' },
+    { date: proyecto.ultimaActualizacion, event: 'En Agenda', status: proyecto.enAgenda || proyecto.enSenado || proyecto.tipoMedida === 'ley_aprobada' ? 'completed' : 'pending' },
+    { date: proyecto.ultimaActualizacion, event: 'En Senado', status: proyecto.enSenado || proyecto.tipoMedida === 'ley_aprobada' ? 'completed' : 'pending' },
+    { date: proyecto.ultimaActualizacion, event: 'Ley Aprobada', status: proyecto.tipoMedida === 'ley_aprobada' ? 'completed' : 'pending' },
   ]
 
   return (
@@ -182,17 +184,21 @@ export function ProjectDetail({ proyecto, isFavorite, onToggleFavorite, onBack }
                   <div key={index} className="flex gap-4 pb-6 last:pb-0">
                     <div className="relative flex flex-col items-center">
                       <div className={`h-3 w-3 rounded-full ${
-                        item.status === 'current' ? 'bg-primary' : 'bg-muted-foreground'
+                        item.status === 'completed' ? 'bg-primary' : 
+                        item.status === 'current' ? 'bg-primary animate-pulse' : 
+                        'bg-muted'
                       }`} />
                       {index < timeline.length - 1 && (
                         <div className="absolute top-3 h-full w-px bg-border" />
                       )}
                     </div>
                     <div className="flex-1 pb-2">
-                      <p className="font-medium text-foreground">{item.event}</p>
-                      <p className="text-sm text-muted-foreground capitalize">
-                        {formatDate(item.date)}
-                      </p>
+                      <p className={`font-medium ${item.status === 'pending' ? 'text-muted-foreground' : 'text-foreground'}`}>{item.event}</p>
+                      {item.status !== 'pending' && (
+                        <p className="text-sm text-muted-foreground capitalize">
+                          {formatDate(item.date)}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ))}

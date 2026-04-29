@@ -526,6 +526,10 @@ export const congresistas: Congresista[] = [
       { cargo: 'Miembro de Comisión Agraria', desde: '2023-06' }
     ],
     perfilCualitativo: 'Representante con fuerte arraigo en el sector agrario y minero de Cajamarca, cuya agenda legislativa gira en torno a la defensa de los pequeños productores y la regulación de las actividades extractivas. Ha sido crítico de los grandes proyectos mineros que generan conflictos socioambientales en su región.\n\nSus propuestas buscan equilibrar el desarrollo económico con la protección ambiental y los derechos de las comunidades campesinas. Tiene una postura favorable a la descentralización fiscal y a mayores transferencias del canon minero hacia los gobiernos locales.',
+    redesSociales: {
+      x: 'https://x.com/pcastillovargas',
+      facebook: 'https://facebook.com/pcastillovargas',
+    },
   },
   { 
     id: '7', 
@@ -544,6 +548,10 @@ export const congresistas: Congresista[] = [
       { cargo: 'Vicepresidenta de Comisión de Transportes', desde: '2023-06' }
     ],
     perfilCualitativo: 'Congresista especializada en infraestructura vial y conectividad, con especial atención a los proyectos de integración de la región Junín con la selva central. Ha impulsado iniciativas para mejorar carreteras, puentes y el transporte multimodal en zonas de difícil acceso.\n\nEn materia energética, defiende la ampliación de la cobertura eléctrica rural y el aprovechamiento sostenible de recursos hídricos. Su trabajo legislativo se distingue por la coordinación con gobiernos regionales y la búsqueda de financiamiento para obras de infraestructura prioritarias.',
+    redesSociales: {
+      x: 'https://x.com/isabelmoralespe',
+      tiktok: 'https://tiktok.com/@isabelmoralespe',
+    },
   },
   { 
     id: '8', 
@@ -562,6 +570,9 @@ export const congresistas: Congresista[] = [
       { cargo: 'Miembro de Comisión de Justicia', desde: '2023-06' }
     ],
     perfilCualitativo: 'Congresista con perfil jurídico y enfoque en seguridad ciudadana y reforma del sistema de justicia. Ha presentado proyectos para endurecer penas en delitos de corrupción y mejorar la eficiencia del sistema penitenciario, alineándose con una postura de mano dura frente a la criminalidad.\n\nEn defensa nacional, apoya el fortalecimiento de las fuerzas del orden y ha respaldado iniciativas para modernizar el equipamiento policial y militar. Su discurso legislativo combina el garantismo con la necesidad de mayor eficacia en la persecución penal.',
+    redesSociales: {
+      facebook: 'https://facebook.com/robertosanchezluna',
+    },
   },
   { 
     id: '9', 
@@ -580,6 +591,11 @@ export const congresistas: Congresista[] = [
       { cargo: 'Presidenta de Comisión Agraria', desde: '2023-06' }
     ],
     perfilCualitativo: 'Presidenta de la Comisión Agraria con vasta experiencia en políticas de desarrollo rural y seguridad alimentaria. Representa a Puno, una de las regiones con mayor concentración de comunidades campesinas y alpaqueras, lo que marca profundamente su agenda legislativa.\n\nHa liderado proyectos de ley para mejorar los precios de garantía agropecuarios, fortalecer las cooperativas rurales y ampliar la cobertura del seguro agrario. En salud, promueve la interculturalidad en los servicios sanitarios y el reconocimiento de la medicina tradicional andina.',
+    redesSociales: {
+      x: 'https://x.com/carmendiazq',
+      facebook: 'https://facebook.com/carmendiazquispe',
+      tiktok: 'https://tiktok.com/@carmendiazq',
+    },
   },
   { 
     id: '10', 
@@ -634,6 +650,9 @@ export const congresistas: Congresista[] = [
       { cargo: 'Miembro de Comisión de Transportes', desde: '2023-06' }
     ],
     perfilCualitativo: 'Congresista con perfil técnico en infraestructura y logística, enfocado en el desarrollo vial y portuario de la región Ica. Ha promovido proyectos de concesión de carreteras y mejora de la red de transporte de carga agrícola, claves para la competitividad exportadora de su región.\n\nEn energía y minas, apoya la expansión de las energías renovables y ha respaldado proyectos de electrificación rural en zonas aún no conectadas a la red nacional. Su estilo legislativo es pragmático y orientado a resultados concretos para el desarrollo productivo regional.',
+    redesSociales: {
+      x: 'https://x.com/miguelcastrope',
+    },
   },
 ]
 

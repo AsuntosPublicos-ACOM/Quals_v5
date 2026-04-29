@@ -32,6 +32,12 @@ export interface SectorCongresista {
   porcentajeAprobacion: number
 }
 
+export interface RedesSociales {
+  x?: string // Twitter/X
+  facebook?: string
+  tiktok?: string
+}
+
 export interface Congresista {
   id: string
   nombre: string
@@ -47,6 +53,7 @@ export interface Congresista {
   partidosHistoria?: Array<{ partido: string; fechaInicio: string; fechaFin?: string }>
   cargosHistoria?: Array<{ cargo: string; fechaInicio: string; fechaFin?: string }>
   perfilCualitativo?: string // Descripción cualitativa del perfil político y legislativo
+  redesSociales?: RedesSociales // Redes sociales del congresista
 }
 
 export interface ProyectoLey {

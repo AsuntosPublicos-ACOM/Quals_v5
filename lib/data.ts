@@ -436,6 +436,10 @@ export const congresistas: Congresista[] = [
       { cargo: 'Vicepresidenta de Comisión de Economía', desde: '2023-06' }
     ],
     perfilCualitativo: 'Congresista con destacada trayectoria en políticas económicas y fiscales, conocida por su postura técnica y propositiva en el debate legislativo. Ha liderado iniciativas orientadas a la formalización del sector empresarial y la reducción de barreras burocráticas para la inversión privada.\n\nSu estilo legislativo se caracteriza por la construcción de consensos entre bancadas y la articulación con gremios empresariales. Mantiene una posición favorable a la desregulación sectorial y ha mostrado interés constante en reformas tributarias que amplíen la base de contribuyentes.',
+    redesSociales: {
+      x: 'https://x.com/metorrespe',
+      facebook: 'https://facebook.com/mariaelentorres',
+    },
   },
   { 
     id: '2', 
@@ -454,6 +458,10 @@ export const congresistas: Congresista[] = [
       { cargo: 'Miembro de Comisión de Educación', desde: '2023-06' }
     ],
     perfilCualitativo: 'Congresista enfocado en políticas educativas y culturales, con especial énfasis en la educación rural y la reducción de brechas de acceso en regiones alejadas. Su agenda legislativa ha priorizado el incremento del presupuesto para infraestructura escolar y la profesionalización docente.\n\nEn el ámbito laboral, ha promovido reformas para mejorar las condiciones de los trabajadores del sector público. Es reconocido por su trabajo de campo en la región Arequipa y su capacidad para traducir demandas locales en iniciativas legislativas concretas.',
+    redesSociales: {
+      x: 'https://x.com/cmendozarivera',
+      tiktok: 'https://tiktok.com/@cmendozarivera',
+    },
   },
   { 
     id: '3', 
@@ -472,6 +480,11 @@ export const congresistas: Congresista[] = [
       { cargo: 'Presidenta de Comisión de Trabajo', desde: '2023-06' }
     ],
     perfilCualitativo: 'Una de las parlamentarias más activas en materia económica y laboral, con una visión pro-empleo y de fortalecimiento de la competitividad industrial. Ha impulsado proyectos orientados a la flexibilización regulatoria en sectores de energía y minería, alineados con las demandas de la región La Libertad.\n\nCon experiencia previa en gestión regional, aporta al debate legislativo una perspectiva práctica sobre la implementación de políticas públicas. Su postura suele ser crítica frente a regulaciones que considera restrictivas para la inversión y el desarrollo productivo.',
+    redesSociales: {
+      x: 'https://x.com/rosagutierrezpe',
+      facebook: 'https://facebook.com/rosagutierrezperez',
+      tiktok: 'https://tiktok.com/@rosagutierrezpe',
+    },
   },
   { 
     id: '4', 
@@ -490,6 +503,9 @@ export const congresistas: Congresista[] = [
       { cargo: 'Miembro de Comisión de Cultura', desde: '2023-06' }
     ],
     perfilCualitativo: 'Congresista con perfil regionalista y vocación por la defensa del patrimonio cultural e identidad cusqueña. Sus iniciativas legislativas han buscado proteger los derechos de las comunidades andinas y fortalecer el turismo sostenible como motor económico regional.\n\nEn materia educativa, ha defendido la educación intercultural bilingüe y la inclusión de saberes ancestrales en el currículo nacional. Mantiene una postura crítica frente a proyectos extractivos que considera amenazas para los ecosistemas y las comunidades originarias.',
+    redesSociales: {
+      facebook: 'https://facebook.com/jorgeramirezsilva',
+    },
   },
   { 
     id: '5', 
@@ -508,6 +524,9 @@ export const congresistas: Congresista[] = [
       { cargo: 'Miembro de Comisión de Salud', desde: '2023-06' }
     ],
     perfilCualitativo: 'Congresista con enfoque social y sanitario, comprometida con el acceso universal a la salud en zonas rurales de Piura. Ha presentado proyectos para ampliar la cobertura del SIS y mejorar la infraestructura hospitalaria en provincias con altos índices de pobreza.\n\nEn educación, promueve programas de becas y acceso a internet en comunidades alejadas. Su perfil legislativo responde directamente a las necesidades de su región y mantiene una agenda consistente con las demandas de los sectores más vulnerables.',
+    redesSociales: {
+      x: 'https://x.com/analuciafernandezpe',
+    },
   },
   { 
     id: '6', 

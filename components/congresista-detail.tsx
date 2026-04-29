@@ -709,7 +709,7 @@ export function CongresistDetail({ congresista, onBack, onViewProject }: Congres
         {/* Party History */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Historial de partidos</CardTitle>
+            <CardTitle className="text-base">Historial de bancadas</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">

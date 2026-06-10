@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/table'
 import { congresistas, sectores } from '@/lib/data'
 import { CongresistDetail } from './congresista-detail'
+import { TweetAnalysis } from './tweet-analysis'
 import { MultiSelect } from '@/components/ui/multi-select'
 import { SortableHead } from '@/components/ui/sortable-head'
 import { useSortableTable } from '@/hooks/use-sortable-table'
@@ -49,6 +50,7 @@ export function CongressList({ onBack, favoriteCongresistas = [], onToggleFavori
   const [selectedSectores, setSelectedSectores] = useState<string[]>([])
   const [selectedCongresista, setSelectedCongresista] = useState<Congresista | null>(null)
   const [legisladorTab, setLegisladorTab] = useState<TipoLegislador>('diputado')
+  const [mainTab, setMainTab] = useState<'legisladores' | 'analisis'>('legisladores')
 
   // Limpiar filtros de comisiones y sectores al cambiar de pestaña
   useEffect(() => {
@@ -120,21 +122,36 @@ export function CongressList({ onBack, favoriteCongresistas = [], onToggleFavori
         <h1 className="text-3xl font-bold text-foreground">Legisladores</h1>
       </div>
 
-      {/* Tabs para Diputados y Senadores */}
-      <Tabs value={legisladorTab} onValueChange={(v) => setLegisladorTab(v as TipoLegislador)} className="w-full">
+      {/* Tabs principales: Legisladores vs Análisis de Tuits */}
+      <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as 'legisladores' | 'analisis')} className="w-full">
         <TabsList className="grid w-full max-w-md grid-cols-2">
-          <TabsTrigger value="diputado" className="flex items-center gap-2">
+          <TabsTrigger value="legisladores" className="flex items-center gap-2">
             <Users className="h-4 w-4" />
-            Diputados
+            Legisladores
           </TabsTrigger>
-          <TabsTrigger value="senador" className="flex items-center gap-2">
+          <TabsTrigger value="analisis" className="flex items-center gap-2">
             <Building2 className="h-4 w-4" />
-            Senadores
+            Análisis de Tuits
           </TabsTrigger>
         </TabsList>
-      </Tabs>
 
-      <Card>
+        {/* Contenido de Legisladores */}
+        <TabsContent value="legisladores" className="space-y-4">
+          {/* Tabs secundarias para Diputados y Senadores */}
+          <Tabs value={legisladorTab} onValueChange={(v) => setLegisladorTab(v as TipoLegislador)} className="w-full">
+            <TabsList className="grid w-full max-w-md grid-cols-2">
+              <TabsTrigger value="diputado" className="flex items-center gap-2">
+                <Users className="h-4 w-4" />
+                Diputados
+              </TabsTrigger>
+              <TabsTrigger value="senador" className="flex items-center gap-2">
+                <Building2 className="h-4 w-4" />
+                Senadores
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+
+          <Card>
         <CardHeader>
           <CardTitle className="text-lg">Búsqueda y filtros</CardTitle>
         </CardHeader>
@@ -328,6 +345,13 @@ export function CongressList({ onBack, favoriteCongresistas = [], onToggleFavori
           </div>
         </CardContent>
       </Card>
+        </TabsContent>
+
+        {/* Contenido de Análisis de Tuits */}
+        <TabsContent value="analisis">
+          <TweetAnalysis congresistas={congresistas} sectores={sectores} />
+        </TabsContent>
+      </Tabs>
     </div>
   )
 }

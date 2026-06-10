@@ -107,3 +107,40 @@ export const ACTIVITY_THRESHOLDS = {
   moderado: 5,  // >= 5 proyectos
   bajo: 0       // < 5 proyectos
 }
+
+// Tipos para análisis de tweets
+export interface Tweet {
+  id: string
+  texto: string
+  fecha: string // ISO 8601 format
+  autor: Congresista
+  likes: number
+  retweets: number
+  respuestas: number
+  url: string // URL del tweet original
+  palabrasClave?: string[]
+}
+
+export interface WordFrequency {
+  word: string
+  frequency: number
+  size?: number // Para renderizado en nube
+}
+
+export interface TwitterAnalytics {
+  tweets: Tweet[]
+  wordFrequencies: WordFrequency[]
+  totalTweets: number
+  periodoAnalisis: {
+    desde: string
+    hasta: string
+  }
+}
+
+export interface TweetFilters {
+  fechaDesde?: string
+  fechaHasta?: string
+  sectores: string[]
+  partidos: string[]
+  legisladores: string[]
+}

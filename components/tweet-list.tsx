@@ -63,19 +63,24 @@ export function TweetList({
   const getPartyColor = (partido: string): string => PARTY_COLORS[partido] || PARTY_COLORS.default
 
   return (
-    <Card className="col-span-12 lg:col-span-6">
-      <CardHeader>
-        <CardTitle>Tweets ({tweets.length})</CardTitle>
-        <p className="text-xs text-muted-foreground mt-1">
-          Los tweets más recientes aparecen primero
-        </p>
+    <Card className="col-span-12 lg:col-span-6 overflow-hidden flex flex-col">
+      <CardHeader className="pb-3">
+        <div className="flex items-center gap-2">
+          <span className="text-2xl">💬</span>
+          <div>
+            <CardTitle className="text-lg">Tweets</CardTitle>
+            <p className="text-xs text-muted-foreground mt-1">
+              {tweets.length} resultados encontrados
+            </p>
+          </div>
+        </div>
       </CardHeader>
-      <CardContent>
-        <div className="space-y-4 h-96 overflow-y-auto pr-2">
+      <CardContent className="flex-1 flex flex-col overflow-hidden">
+        <div className="space-y-3 h-96 overflow-y-auto pr-2">
           {tweets.map(tweet => (
             <div
               key={tweet.id}
-              className="border rounded-lg p-4 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors"
+              className="border border-slate-200 dark:border-slate-700 rounded-lg p-4 hover:border-blue-300 dark:hover:border-blue-700 hover:bg-blue-50/30 dark:hover:bg-blue-900/20 transition-all duration-200 bg-gradient-to-br from-slate-50 to-transparent dark:from-slate-900/50 dark:to-transparent"
             >
               {/* Encabezado: Avatar, nombre, partido, fecha */}
               <div className="flex items-start gap-3 mb-3">

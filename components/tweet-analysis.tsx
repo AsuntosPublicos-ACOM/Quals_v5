@@ -86,24 +86,28 @@ export function TweetAnalysis({ congresistas, sectores }: TweetAnalysisProps) {
   }
 
   return (
-    <div className="space-y-4">
-      {/* Resumen de datos */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-        <div className="border rounded-lg p-3 bg-slate-50 dark:bg-slate-900/50">
-          <p className="text-muted-foreground text-xs">Total de tweets</p>
-          <p className="text-lg font-bold">{tweets.length}</p>
+    <div className="space-y-6">
+      {/* Resumen de datos - Tarjetas mejoradas */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="rounded-xl border border-blue-200 dark:border-blue-800/50 p-4 bg-gradient-to-br from-blue-50 to-blue-50/50 dark:from-blue-900/20 dark:to-blue-900/10 hover:border-blue-300 dark:hover:border-blue-700 transition-all">
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400 uppercase tracking-wide">Total</p>
+          <p className="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-1">{tweets.length}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-500 mt-2">tweets disponibles</p>
         </div>
-        <div className="border rounded-lg p-3 bg-slate-50 dark:bg-slate-900/50">
-          <p className="text-muted-foreground text-xs">Tweets filtrados</p>
-          <p className="text-lg font-bold">{filteredTweets.length}</p>
+        <div className="rounded-xl border border-cyan-200 dark:border-cyan-800/50 p-4 bg-gradient-to-br from-cyan-50 to-cyan-50/50 dark:from-cyan-900/20 dark:to-cyan-900/10 hover:border-cyan-300 dark:hover:border-cyan-700 transition-all">
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400 uppercase tracking-wide">Filtrados</p>
+          <p className="text-2xl font-bold text-cyan-600 dark:text-cyan-400 mt-1">{filteredTweets.length}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-500 mt-2">en resultados</p>
         </div>
-        <div className="border rounded-lg p-3 bg-slate-50 dark:bg-slate-900/50">
-          <p className="text-muted-foreground text-xs">Palabras únicas</p>
-          <p className="text-lg font-bold">{wordFrequencies.length}</p>
+        <div className="rounded-xl border border-purple-200 dark:border-purple-800/50 p-4 bg-gradient-to-br from-purple-50 to-purple-50/50 dark:from-purple-900/20 dark:to-purple-900/10 hover:border-purple-300 dark:hover:border-purple-700 transition-all">
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400 uppercase tracking-wide">Palabras</p>
+          <p className="text-2xl font-bold text-purple-600 dark:text-purple-400 mt-1">{wordFrequencies.length}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-500 mt-2">únicas detectadas</p>
         </div>
-        <div className="border rounded-lg p-3 bg-slate-50 dark:bg-slate-900/50">
-          <p className="text-muted-foreground text-xs">Legisladores</p>
-          <p className="text-lg font-bold">{congresistas.length}</p>
+        <div className="rounded-xl border border-emerald-200 dark:border-emerald-800/50 p-4 bg-gradient-to-br from-emerald-50 to-emerald-50/50 dark:from-emerald-900/20 dark:to-emerald-900/10 hover:border-emerald-300 dark:hover:border-emerald-700 transition-all">
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400 uppercase tracking-wide">Autores</p>
+          <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">{congresistas.length}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-500 mt-2">legisladores</p>
         </div>
       </div>
 
